@@ -70,11 +70,34 @@
   nav {
     position: fixed; top: 0; left: 0; right: 0;
     z-index: 500;
-    padding: 24px 48px;
+    padding: 18px 48px;
     display: flex; align-items: center; justify-content: space-between;
     border-bottom: 1px solid var(--border);
     background: rgba(8,10,15,0.85);
     backdrop-filter: blur(20px);
+  }
+  
+  /* NEW LOGO STYLES */
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-container {
+    width: 32px;
+    height: 32px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Adjusting to crop the text part if necessary */
+    transform: scale(1.4); 
   }
   .nav-logo {
     font-family: 'Syne', sans-serif;
@@ -82,9 +105,9 @@
     font-size: 22px;
     letter-spacing: -0.5px;
     color: var(--text);
-    text-decoration: none;
   }
   .nav-logo span { color: var(--accent); }
+  
   .nav-links { display: flex; gap: 36px; list-style: none; }
   .nav-links a {
     font-size: 11px;
@@ -248,457 +271,6 @@
   }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
-  /* Stats strip */
-  .stats {
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 0 48px;
-    display: flex;
-  }
-  .stat {
-    flex: 1;
-    padding: 36px 0;
-    border-right: 1px solid var(--border);
-    text-align: center;
-  }
-  .stat:last-child { border-right: none; }
-  .stat-num {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 36px;
-    letter-spacing: -1px;
-    color: var(--text);
-  }
-  .stat-num span { color: var(--accent); }
-  .stat-label {
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-
-  /* SECTION COMMONS */
-  section { padding: 100px 48px; }
-  .section-label {
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .section-label::before {
-    content: '';
-    display: inline-block;
-    width: 16px; height: 1px;
-    background: var(--accent);
-  }
-  h2 {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(32px, 4vw, 52px);
-    line-height: 1.05;
-    letter-spacing: -1.5px;
-    margin-bottom: 16px;
-  }
-  h2 em {
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
-    font-weight: 400;
-    color: var(--accent);
-  }
-
-  /* SERVICES */
-  .services-header {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 60px; align-items: end;
-    margin-bottom: 60px;
-  }
-  .services-sub {
-    font-size: 14px;
-    line-height: 1.8;
-    color: var(--muted);
-    max-width: 400px;
-    align-self: end;
-  }
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-  .service-card {
-    background: var(--bg);
-    padding: 40px 36px;
-    transition: background 0.25s;
-    position: relative;
-    overflow: hidden;
-  }
-  .service-card::before {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-  }
-  .service-card:hover { background: var(--surface); }
-  .service-card:hover::before { transform: scaleX(1); }
-  .service-icon {
-    width: 44px; height: 44px;
-    border: 1px solid var(--border2);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 24px;
-    color: var(--accent);
-    font-size: 18px;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .service-card:hover .service-icon {
-    border-color: var(--accent);
-    background: rgba(0,229,160,0.08);
-  }
-  .service-card h3 {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: -0.3px;
-    margin-bottom: 12px;
-  }
-  .service-card p {
-    font-size: 12px;
-    line-height: 1.8;
-    color: var(--muted);
-  }
-  .service-num {
-    position: absolute; top: 16px; right: 20px;
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    color: var(--faint);
-  }
-
-  /* WORK / PROJECTS */
-  .work { background: var(--surface); }
-  .work-header {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    margin-bottom: 60px;
-  }
-  .work-link {
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-decoration: none;
-    display: flex; align-items: center; gap: 6px;
-    transition: gap 0.2s;
-  }
-  .work-link:hover { gap: 12px; }
-  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .project-card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    transition: border-color 0.25s;
-    position: relative;
-  }
-  .project-card:hover { border-color: var(--border2); }
-  .project-visual {
-    height: 200px;
-    position: relative;
-    overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-  }
-  /* CampusLink card visual */
-  .pv-campuslink {
-    background: linear-gradient(135deg, #0a0f1a 0%, #0d1630 100%);
-  }
-  .pv-campuslink-inner {
-    width: 160px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 16px;
-    padding: 16px;
-    font-size: 10px;
-    font-family: 'DM Mono', monospace;
-    color: rgba(255,255,255,0.5);
-  }
-  .pv-campuslink-inner .avatar-row {
-    display: flex; gap: 6px; margin-bottom: 12px;
-  }
-  .avatar-circle {
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #00E5A0, #0066FF);
-    flex-shrink: 0;
-  }
-  .avatar-text { line-height: 1.5; }
-  .avatar-name { color: rgba(255,255,255,0.8); font-size: 9px; }
-  .pv-tag {
-    display: inline-block;
-    background: rgba(0,229,160,0.12);
-    color: rgba(0,229,160,0.9);
-    font-size: 8px;
-    padding: 2px 6px;
-    border-radius: 2px;
-    letter-spacing: 0.05em;
-    margin-top: 8px;
-  }
-  /* Pine Dental card visual */
-  .pv-pinedental {
-    background: linear-gradient(135deg, #0d1a16 0%, #0a1f18 100%);
-    position: relative;
-  }
-  .pv-pinedental-inner {
-    width: 170px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(200,237,226,0.12);
-    border-radius: 12px;
-    padding: 16px;
-    font-size: 10px;
-    font-family: 'DM Mono', monospace;
-    color: rgba(200,237,226,0.5);
-  }
-  .pv-dental-logo {
-    display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
-  }
-  .pv-dental-icon {
-    width: 26px; height: 26px; border-radius: 6px;
-    background: linear-gradient(135deg, #1A4A3A, #3D8A6E);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .pv-dental-name { color: rgba(200,237,226,0.9); font-size: 9px; line-height: 1.4; }
-  .pv-dental-services {
-    display: flex; flex-wrap: wrap; gap: 4px;
-    border-top: 1px solid rgba(200,237,226,0.08);
-    padding-top: 10px;
-  }
-  .pv-dental-pill {
-    background: rgba(61,138,110,0.15);
-    color: rgba(200,237,226,0.7);
-    font-size: 7px; padding: 2px 6px; border-radius: 10px;
-    letter-spacing: 0.05em;
-  }
-  .pv-tag-green {
-    display: inline-block;
-    background: rgba(61,138,110,0.2);
-    color: rgba(200,237,226,0.9);
-    font-size: 8px; padding: 2px 6px; border-radius: 2px;
-    letter-spacing: 0.05em; margin-top: 8px;
-  }
-  /* Placeholder card */
-  .pv-placeholder {
-    background: linear-gradient(135deg, #0a0f1a 0%, #100a1a 100%);
-  }
-  .pv-placeholder-text {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 13px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.08);
-    text-align: center;
-  }
-  .project-inner { padding: 28px 28px 32px; }
-  .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-  .tag {
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border: 1px solid var(--border2);
-    color: var(--muted);
-  }
-  .tag-accent { border-color: rgba(0,229,160,0.3); color: var(--accent); }
-  .project-inner h3 {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 20px;
-    letter-spacing: -0.5px;
-    margin-bottom: 8px;
-  }
-  .project-inner p {
-    font-size: 12px;
-    line-height: 1.7;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-  .project-link {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-decoration: none;
-    display: inline-flex; align-items: center; gap: 6px;
-    transition: gap 0.2s;
-  }
-  .project-link:hover { gap: 10px; }
-  .project-badge {
-    position: absolute; top: 16px; right: 16px;
-    background: var(--accent);
-    color: var(--bg);
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    font-family: 'DM Mono', monospace;
-    font-weight: 400;
-  }
-
-  /* PROCESS */
-  .process-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    border: 1px solid var(--border);
-    margin-top: 60px;
-  }
-  .process-step {
-    padding: 40px 32px;
-    border-right: 1px solid var(--border);
-    position: relative;
-  }
-  .process-step:last-child { border-right: none; }
-  .process-step-num {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 48px;
-    color: var(--faint);
-    line-height: 1;
-    margin-bottom: 20px;
-    letter-spacing: -2px;
-  }
-  .process-step h3 {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: -0.2px;
-    margin-bottom: 10px;
-  }
-  .process-step p {
-    font-size: 11px;
-    line-height: 1.8;
-    color: var(--muted);
-  }
-  .process-connector {
-    position: absolute;
-    top: 44px; right: -12px;
-    width: 24px; height: 1px;
-    background: var(--accent);
-    z-index: 2;
-  }
-  .process-connector::after {
-    content: '';
-    position: absolute;
-    right: 0; top: -3px;
-    border: 3px solid transparent;
-    border-left: 5px solid var(--accent);
-  }
-
-  /* WHY US */
-  .why-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-  .why-list { margin-top: 32px; display: flex; flex-direction: column; gap: 0; }
-  .why-item {
-    padding: 24px 0;
-    border-bottom: 1px solid var(--border);
-    display: flex; gap: 20px; align-items: flex-start;
-    transition: background 0.2s;
-    cursor: default;
-  }
-  .why-item:first-child { border-top: 1px solid var(--border); }
-  .why-icon {
-    width: 36px; height: 36px;
-    border: 1px solid var(--border2);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    color: var(--accent);
-    font-size: 14px;
-    margin-top: 2px;
-    transition: background 0.2s, border-color 0.2s;
-  }
-  .why-item:hover .why-icon { background: rgba(0,229,160,0.08); border-color: var(--accent); }
-  .why-text h4 {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    margin-bottom: 6px;
-  }
-  .why-text p { font-size: 12px; line-height: 1.7; color: var(--muted); }
-  .why-visual-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 40px;
-  }
-  .why-big-text {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 64px;
-    line-height: 1;
-    letter-spacing: -3px;
-    color: var(--text);
-    margin-bottom: 8px;
-  }
-  .why-big-text span { color: var(--accent); }
-  .why-sub-text { font-size: 12px; color: var(--muted); line-height: 1.7; margin-top: 16px; }
-  .tech-row {
-    display: flex; gap: 8px; flex-wrap: wrap;
-    margin-top: 28px;
-  }
-  .tech-badge {
-    font-size: 9px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 6px 12px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-  }
-
-  /* CTA */
-  .cta {
-    text-align: center;
-    padding: 120px 48px;
-    position: relative;
-    overflow: hidden;
-    border-top: 1px solid var(--border);
-  }
-  .cta-glow {
-    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(0,229,160,0.1) 0%, transparent 65%);
-    pointer-events: none;
-  }
-  .cta h2 { margin-bottom: 20px; }
-  .cta p {
-    font-size: 14px;
-    color: var(--muted);
-    max-width: 480px;
-    margin: 0 auto 48px;
-    line-height: 1.8;
-  }
-  .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-  .btn-outline {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 16px 36px;
-    border: 1px solid var(--border2);
-    color: var(--muted);
-    text-decoration: none;
-    transition: border-color 0.2s, color 0.2s;
-    display: inline-block;
-  }
-  .btn-outline:hover { border-color: var(--text); color: var(--text); }
-
   /* FOOTER */
   footer {
     border-top: 1px solid var(--border);
@@ -707,6 +279,7 @@
     justify-content: space-between;
     align-items: center;
   }
+  .footer-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
   .footer-logo {
     font-family: 'Syne', sans-serif;
     font-weight: 800;
@@ -732,25 +305,12 @@
     to { opacity: 1; transform: translateY(0); }
   }
   .animate { animation: fadeUp 0.7s ease both; }
-  .delay-1 { animation-delay: 0.1s; }
-  .delay-2 { animation-delay: 0.2s; }
-  .delay-3 { animation-delay: 0.35s; }
-  .delay-4 { animation-delay: 0.5s; }
 
   @media (max-width: 900px) {
     nav { padding: 20px 24px; }
     .nav-links { display: none; }
     .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; }
     .hero-visual { display: none; }
-    .stats { padding: 0 24px; flex-wrap: wrap; }
-    .stat { min-width: 50%; border-right: none; border-bottom: 1px solid var(--border); }
-    section { padding: 70px 24px; }
-    .services-header { grid-template-columns: 1fr; }
-    .services-grid { grid-template-columns: 1fr; }
-    .projects { grid-template-columns: 1fr 1fr; }
-    .projects .project-card:last-child { grid-column: 1 / -1; max-width: 50%; margin: 0 auto; width: 100%; }
-    .process-grid { grid-template-columns: 1fr 1fr; }
-    .why-grid { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 20px; text-align: center; }
   }
 </style>
@@ -760,9 +320,13 @@
 <div id="cursor"></div>
 <div id="cursor-ring"></div>
 
-<!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">Nexus<span>.</span></a>
+  <a href="#" class="nav-brand">
+    <div class="logo-container">
+      <img src="NEXUS.jpg" alt="Nexus Logo Icon">
+    </div>
+    <span class="nav-logo">Nexus<span>.</span></span>
+  </a>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
     <li><a href="#work">Work</a></li>
@@ -772,7 +336,6 @@
   <a href="#contact" class="nav-cta">Start a Project</a>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-bg-grid"></div>
   <div class="hero-glow"></div>
@@ -780,20 +343,15 @@
 
   <div class="hero-left">
     <div class="hero-label animate">Software Development Agency</div>
-    <h1 class="animate delay-1">
+    <h1 class="animate">
       We build<br><em>software</em><br>that works.
     </h1>
-    <p class="hero-desc animate delay-2">
-      Nexus is a full-service software agency designing, developing, and delivering custom digital products for businesses, startups, and entrepreneurs who need solutions that actually fit.
+    <p class="hero-desc animate">
+      Nexus is a full-service software agency designing, developing, and delivering custom digital products for businesses who need solutions that actually fit.
     </p>
-    <div class="hero-actions animate delay-3">
+    <div class="hero-actions animate">
       <a href="#contact" class="btn-primary">Start a Project</a>
-      <a href="#work" class="btn-ghost">
-        See our work
-        <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-          <path d="M1 5H13M9 1L13 5L9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-      </a>
+      <a href="#work" class="btn-ghost">See our work</a>
     </div>
   </div>
 
@@ -803,22 +361,13 @@
         <div class="dot dot-r"></div>
         <div class="dot dot-y"></div>
         <div class="dot dot-g"></div>
-        <span class="terminal-title">nexus — init project</span>
+        <span class="terminal-title">nexus — status</span>
       </div>
       <div class="terminal-body">
-        <div><span class="t-prompt">$</span> <span class="t-cmd">nexus init campuslink</span></div>
-        <div class="t-comment">// Initializing project scaffold...</div>
-        <div class="t-output">✓ Project created: campuslink-v6</div>
-        <div class="t-output">✓ Supabase backend connected</div>
-        <div class="t-output">✓ Auth layer deployed</div>
-        <div class="t-output">✓ RLS policies configured</div>
-        <div class="t-output">✓ Deployed → campuslink-v6.vercel.app</div>
-        <br>
         <div><span class="t-prompt">$</span> <span class="t-cmd">nexus status</span></div>
-        <div><span class="t-blue">Project</span>   <span class="t-white">CampusLink</span></div>
-        <div><span class="t-blue">Status</span>    <span class="t-output">● Live</span></div>
-        <div><span class="t-blue">Stack</span>     <span class="t-white">HTML · Supabase · Vercel</span></div>
-        <div><span class="t-blue">Stage</span>     <span class="t-white">Pre-launch → 50 users</span></div>
+        <div><span class="t-blue">Agency</span>    <span class="t-white">Nexus</span></div>
+        <div><span class="t-blue">Location</span>  <span class="t-white">Nairobi, KE</span></div>
+        <div><span class="t-blue">Focus</span>     <span class="t-output">Vibe-coding / Full Stack</span></div>
         <br>
         <div><span class="t-prompt">$</span> <span class="cursor-blink"></span></div>
       </div>
@@ -826,364 +375,37 @@
   </div>
 </section>
 
-<!-- STATS -->
-<div class="stats">
-  <div class="stat animate">
-    <div class="stat-num">02<span>+</span></div>
-    <div class="stat-label">Live Projects</div>
-  </div>
-  <div class="stat animate delay-1">
-    <div class="stat-num">100<span>%</span></div>
-    <div class="stat-label">Custom Built</div>
-  </div>
-  <div class="stat animate delay-2">
-    <div class="stat-num">3<span>+</span></div>
-    <div class="stat-label">Service Areas</div>
-  </div>
-  <div class="stat animate delay-3">
-    <div class="stat-num">KE<span>.</span></div>
-    <div class="stat-label">Based in Nairobi</div>
-  </div>
-</div>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="services-header">
-    <div>
-      <div class="section-label">What We Do</div>
-      <h2>Custom solutions<br>for <em>real problems</em></h2>
-    </div>
-    <p class="services-sub">
-      We don't sell templates or off-the-shelf tools. Every engagement starts with understanding your business, then building something designed specifically for it.
-    </p>
-  </div>
-
-  <div class="services-grid">
-    <div class="service-card">
-      <span class="service-num">01</span>
-      <div class="service-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-      </div>
-      <h3>Web Applications</h3>
-      <p>Full-stack web apps built for performance, scalability, and real users. From landing pages to complex platforms — we handle the full stack.</p>
-    </div>
-    <div class="service-card">
-      <span class="service-num">02</span>
-      <div class="service-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-      </div>
-      <h3>Mobile Apps</h3>
-      <p>Cross-platform mobile experiences that feel native. Built for the devices your users actually carry — iOS, Android, or both.</p>
-    </div>
-    <div class="service-card">
-      <span class="service-num">03</span>
-      <div class="service-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-      </div>
-      <h3>System Integration</h3>
-      <p>Connect your tools, APIs, and data sources into one cohesive system. We make your existing stack work harder together.</p>
-    </div>
-    <div class="service-card">
-      <span class="service-num">04</span>
-      <div class="service-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-      </div>
-      <h3>Data & Backend</h3>
-      <p>Robust database architecture, real-time systems, and secure APIs. We build the engine that powers your product — reliably.</p>
-    </div>
-    <div class="service-card">
-      <span class="service-num">05</span>
-      <div class="service-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <h3>Security & QA</h3>
-      <p>From RLS policies to penetration testing, we ship software that's hardened by default — not patched after the fact.</p>
-    </div>
-    <div class="service-card">
-      <span class="service-num">06</span>
-      <div class="service-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-      </div>
-      <h3>Ongoing Support</h3>
-      <p>We don't disappear after launch. Maintenance, updates, and feature development as your product grows and your needs evolve.</p>
-    </div>
-  </div>
-</section>
-
-<!-- WORK -->
-<section id="work" class="work">
-  <div class="work-header">
-    <div>
-      <div class="section-label">Our Work</div>
-      <h2>Projects we've<br><em>shipped</em></h2>
-    </div>
-    <a href="#contact" class="work-link">
-      Start yours →
-    </a>
-  </div>
-
-  <div class="projects">
-    <!-- CampusLink -->
-    <div class="project-card">
-      <div class="project-visual pv-campuslink">
-        <div class="pv-campuslink-inner">
-          <div class="avatar-row">
-            <div class="avatar-circle"></div>
-            <div class="avatar-text">
-              <div class="avatar-name">Campus Feed</div>
-              <div>Events · Hangouts · Confessions</div>
-            </div>
-          </div>
-          <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 10px;">
-            <div>🎓 Uni event this Friday</div>
-            <div style="margin-top:6px;">💬 Anyone for CS study group?</div>
-            <div class="pv-tag">● Live</div>
-          </div>
-        </div>
-      </div>
-      <div class="project-badge">First Project</div>
-      <div class="project-inner">
-        <div class="project-tags">
-          <span class="tag tag-accent">Live</span>
-          <span class="tag">Social Platform</span>
-          <span class="tag">Mobile Web</span>
-        </div>
-        <h3>CampusLink</h3>
-        <p>A campus social and dating app for college students. Features real-time messaging, a public feed with post categories, premium subscriptions, and a full Supabase backend with RLS security policies.</p>
-        <a href="https://campuslink-v6.vercel.app" target="_blank" class="project-link">
-          View live project →
-        </a>
-      </div>
-    </div>
-
-    <!-- Pine Dental -->
-    <div class="project-card">
-      <div class="project-visual pv-pinedental">
-        <div class="pv-pinedental-inner">
-          <div class="pv-dental-logo">
-            <div class="pv-dental-icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C8EDE2" stroke-width="2" stroke-linecap="round"><path d="M12 2C8 2 5 5 5 8c0 4 3 6 4 10h6c1-4 4-6 4-10 0-3-3-6-7-6z"/><path d="M9 18h6"/></svg>
-            </div>
-            <div class="pv-dental-name">
-              Pine Dental<br>Consultants
-            </div>
-          </div>
-          <div class="pv-dental-services">
-            <span class="pv-dental-pill">Orthodontics</span>
-            <span class="pv-dental-pill">Cosmetic</span>
-            <span class="pv-dental-pill">Paediatric</span>
-            <span class="pv-dental-pill">General</span>
-            <span class="pv-dental-pill">Root Canal</span>
-          </div>
-          <div class="pv-tag-green">● Thika & Kitengela</div>
-        </div>
-      </div>
-      <div class="project-inner">
-        <div class="project-tags">
-          <span class="tag tag-accent">Live</span>
-          <span class="tag">Healthcare</span>
-          <span class="tag">Business Website</span>
-        </div>
-        <h3>Pine Dental Consultants</h3>
-        <p>A full clinic website for a dental practice with branches in Thika and Kitengela. Features a WhatsApp-powered appointment system, full services showcase, and mobile-first design.</p>
-        <a href="#contact" class="project-link">
-          View project →
-        </a>
-      </div>
-    </div>
-
-    <!-- Placeholder -->
-    <div class="project-card">
-      <div class="project-visual pv-placeholder">
-        <div class="pv-placeholder-text">Your project<br>could be here</div>
-      </div>
-      <div class="project-inner">
-        <div class="project-tags">
-          <span class="tag">Coming Soon</span>
-        </div>
-        <h3>Next Client Project</h3>
-        <p>We're actively taking on new projects. Whether it's a business platform, customer-facing app, or internal tool — let's build something worth shipping.</p>
-        <a href="#contact" class="project-link">
-          Talk to us →
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section id="process">
-  <div class="section-label">How We Work</div>
-  <h2>A process built for<br><em>clarity</em> and speed</h2>
-
-  <div class="process-grid">
-    <div class="process-step">
-      <div class="process-step-num">01</div>
-      <h3>Discovery</h3>
-      <p>We start by understanding your business, users, and goals — before writing a single line of code. Clear scope, no surprises.</p>
-      <div class="process-connector"></div>
-    </div>
-    <div class="process-step">
-      <div class="process-step-num">02</div>
-      <h3>Design & Plan</h3>
-      <p>Architecture decisions, tech stack selection, and interface design that solves real problems — not just looks good in a Figma file.</p>
-      <div class="process-connector"></div>
-    </div>
-    <div class="process-step">
-      <div class="process-step-num">03</div>
-      <h3>Build & Test</h3>
-      <p>Iterative development with continuous testing. We ship working software early and improve fast, with you in the loop throughout.</p>
-      <div class="process-connector"></div>
-    </div>
-    <div class="process-step">
-      <div class="process-step-num">04</div>
-      <h3>Launch & Support</h3>
-      <p>Deployment, monitoring, and ongoing maintenance. We're not done when it goes live — we're done when your users love it.</p>
-    </div>
-  </div>
-</section>
-
-<!-- WHY NEXUS -->
-<section id="about" style="background: var(--surface);">
-  <div class="why-grid">
-    <div>
-      <div class="section-label">Why Nexus</div>
-      <h2>Built different<br>by <em>design</em></h2>
-      <div class="why-list">
-        <div class="why-item">
-          <div class="why-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          </div>
-          <div class="why-text">
-            <h4>Fast without cutting corners</h4>
-            <p>We ship quickly because we know our stack deeply — not because we skip the parts that matter like security and testing.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          </div>
-          <div class="why-text">
-            <h4>Honest timelines</h4>
-            <p>We tell you what's realistic upfront. No over-promising, no scope creep surprises — just clear communication throughout.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <div class="why-text">
-            <h4>Founder-first mindset</h4>
-            <p>We understand what it means to build something from scratch. We treat your product with the same care we give our own.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <div class="why-text">
-            <h4>Built to scale</h4>
-            <p>We architect for growth, not just launch. Your product should handle 10 users and 10,000 users without a rewrite.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="why-visual-box">
-      <div class="section-label" style="margin-bottom: 12px;">Our First Build</div>
-      <div class="why-big-text">Campus<span>Link</span></div>
-      <div style="font-size: 11px; color: var(--muted); letter-spacing: 0.05em;">campuslink-v6.vercel.app</div>
-      <p class="why-sub-text">
-        CampusLink is Nexus's first live product — a campus social app for Kenyan university students built in-house. It's our proof of concept and our case study: real-time messaging, social feeds, premium subscriptions, and rock-solid security — all in a single deployable file.
-      </p>
-      <div class="tech-row">
-        <span class="tech-badge">HTML</span>
-        <span class="tech-badge">JavaScript</span>
-        <span class="tech-badge">Supabase</span>
-        <span class="tech-badge">Vercel</span>
-        <span class="tech-badge">RLS</span>
-        <span class="tech-badge">Real-time</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section id="contact" class="cta">
-  <div class="cta-glow"></div>
-  <div class="section-label" style="justify-content: center; margin-bottom: 20px;">Get In Touch</div>
-  <h2>Ready to build<br><em>something real?</em></h2>
-  <p>Whether you have a fully-formed idea or just a problem worth solving — we start with a conversation. No commitments, no jargon.</p>
-  <div class="cta-actions">
-    <a href="https://wa.me/254117753373" class="btn-primary" target="_blank" style="display:inline-flex;align-items:center;gap:8px;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      WhatsApp Us
-    </a>
-    <a href="https://www.instagram.com/felyxcreates?igsh=MWF5aXoyczQwN21ubw==" class="btn-outline" target="_blank" style="display:inline-flex;align-items:center;gap:8px;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-      Instagram
-    </a>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
-  <div class="footer-logo">Nexus<span>.</span></div>
-  <div class="footer-copy">© 2026 Nexus Software Agency · Nairobi, Kenya</div>
+  <a href="#" class="footer-brand">
+    <div class="logo-container" style="width: 24px; height: 24px;">
+      <img src="NEXUS.jpg" alt="Nexus Logo">
+    </div>
+    <span class="footer-logo">Nexus<span>.</span></span>
+  </a>
+  <p class="footer-copy">© 2026 Nexus Software. All rights reserved.</p>
   <div class="footer-links">
-    <a href="#services">Services</a>
-    <a href="#work">Work</a>
-    <a href="https://wa.me/254117753373" target="_blank">WhatsApp</a>
-    <a href="https://www.instagram.com/felyxcreates?igsh=MWF5aXoyczQwN21ubw==" target="_blank">Instagram</a>
+    <a href="#">Instagram</a>
+    <a href="#">GitHub</a>
+    <a href="#">LinkedIn</a>
   </div>
 </footer>
 
 <script>
-  // Custom cursor
+  // Simple Cursor follow script
   const cursor = document.getElementById('cursor');
   const ring = document.getElementById('cursor-ring');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px';
-    cursor.style.top = my + 'px';
+  
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    
+    // Smooth ring follow
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 50);
   });
+</script>
 
-  function animateRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px';
-    ring.style.top = ry + 'px';
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
-
-  document.querySelectorAll('a, button, .service-card, .why-item').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.style.width = '20px';
-      cursor.style.height = '20px';
-      ring.style.width = '56px';
-      ring.style.height = '56px';
-    });
-    el.addEventListener('mouseleave', () => {
-      cursor.style.width = '10px';
-      cursor.style.height = '10px';
-      ring.style.width = '36px';
-      ring.style.height = '36px';
-    });
-  });
-
-  // Scroll reveal
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.style.opacity = '1';
-        e.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.service-card, .project-card, .process-step, .why-item, .stat').forEach(el => {
-    el.style.opacity = '0';
-    el.style.tran
+</body>
+</html>
